@@ -17,6 +17,10 @@ Download the JAR for BTA 8.0.1 from [GitHub Releases](https://github.com/ux-omni
 
 On a dedicated server, the browser map listens on `http://127.0.0.1:8080` by default.
 
+## Feedback
+
+[Report a bug or suggest a feature](https://github.com/ux-omni/Mapa/issues/new/choose).
+
 ## Build
 
 Use the Gradle wrapper to build the mod. The project targets Java 17 and uses the Adoptium toolchain.
