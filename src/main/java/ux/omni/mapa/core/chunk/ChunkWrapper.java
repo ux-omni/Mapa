@@ -1,0 +1,57 @@
+package ux.omni.mapa.core.chunk;
+
+import ux.omni.mapa.client.platform.BlockAccess;
+
+public abstract class ChunkWrapper {
+
+    protected final Object chunk;
+    protected final int worldHeight;
+
+    public ChunkWrapper(Object chunk, int worldHeight) {
+        this.chunk = chunk;
+        this.worldHeight = worldHeight;
+    }
+
+    public int getHeightValue(int x, int z) {
+        return -1;
+    }
+
+    public int getTopSolidBlockY(int x, int z) {
+        x &= 15;
+        int z0 = z & 15;
+        int height = getHeightValue(x, z0);
+        int y = (height > 0) ? Math.min(height + 2, worldHeight - 1) : worldHeight - 1;
+
+        BlockAccess blocks = BlockAccess.get();
+
+        for (; y > 0; --y) {
+            int blockId = getBlockId(x, y, z0);
+            if (blocks.isBlock(blockId, BlockAccess.BlockIdentifier.GLASS)) continue;
+            if (blocks.blocksMovement(blockId) || blocks.isFluid(blockId)) return y + 1;
+        }
+
+        return -1;
+    }
+
+    public int computeFluidDepth(int x, int y, int z) {
+        if (y < 0) return 0;
+        int depth = 0;
+        while (y > 0) {
+            int id = getBlockId(x, y, z);
+            if (!BlockAccess.get().isFluid(id)) break;
+            depth++;
+            y--;
+        }
+        return depth;
+    }
+
+
+    public abstract int getBlockId(int x, int y, int z);
+
+    public abstract int getBlockMeta(int x, int y, int z);
+
+    public abstract int getBlockLight(int x, int y, int z);
+
+    public abstract int getSkyLight(int x, int y, int z);
+
+}

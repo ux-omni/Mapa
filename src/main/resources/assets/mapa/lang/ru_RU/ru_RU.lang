@@ -1,0 +1,105 @@
+mapa.options.title=Mapa
+mapa.options.category.keybinds=Управление
+mapa.options.category.map=Карта
+mapa.options.category.minimap=Миникарта
+mapa.options.category.general=Общие
+
+mapa.key.map=Полноэкранная карта
+mapa.key.config=Настройки карты
+mapa.key.waypoints=Метки
+mapa.key.add_waypoint=Добавить метку
+mapa.key.minimap_enlarge=Увеличить миникарту
+
+mapa.option.minimap_frame=Рамка
+mapa.frame.vanilla=Ванильная
+mapa.frame.simple=Простая
+mapa.frame.none=Нет
+mapa.option.waypoint_scale=Размер меток
+mapa.option.player_scale=Размер игроков
+mapa.ui.settings.scale.waypoint=Размер меток
+mapa.ui.settings.scale.player=Размер игроков
+
+options.mapa.map_grid=Сетка
+options.mapa.show_slime_chunks=Слайм-чанки
+options.mapa.debug_info=Отладка
+options.mapa.default_zoom=Зум по умолчанию
+options.mapa.map_render_mode=Режим отображения
+options.mapa.map_entity_display=Отображение сущностей
+
+options.mapa.minimap_enabled=Миникарта
+options.mapa.minimap_rotate=Вращение миникарты
+options.mapa.minimap_position=Позиция миникарты
+options.mapa.minimap_render_mode=Режим миникарты
+options.mapa.minimap_entity_display=Сущности на миникарте
+options.mapa.minimap_zoom=Зум миникарты
+options.mapa.minimap_scale=Масштаб миникарты
+
+mapa.ui.cancel=Отмена
+mapa.ui.back=Назад
+mapa.ui.close=Закрыть
+mapa.ui.save=Сохранить
+mapa.ui.create=Создать
+mapa.ui.options=Настройки
+mapa.ui.help=Помощь
+mapa.ui.waypoints=Метки
+mapa.ui.grid=Сетка
+mapa.ui.slimes=Слайм-чанки
+mapa.ui.entities=Сущности
+mapa.ui.mode=Режим
+mapa.ui.generation=Генерация чанков
+mapa.ui.name=Имя
+
+mapa.ui.generate.title=Генерация ландшафта (Seed)...
+
+mapa.ui.settings.title=Настройки
+mapa.ui.settings.tab.general=Общие
+mapa.ui.settings.tab.map=Карта
+mapa.ui.settings.tab.minimap=Миникарта
+mapa.ui.settings.zoom.default=Зум по умолчанию
+mapa.ui.settings.zoom.minimap=Зум миникарты
+mapa.ui.settings.scale.minimap=Масштаб миникарты
+
+mapa.option.debug_info=Отладка
+mapa.option.minimap_enabled=Включить
+mapa.option.minimap_rotate=Вращать с игроком
+mapa.option.minimap_position=Позиция
+
+mapa.value.on=Вкл
+mapa.value.off=Выкл
+mapa.value.yes=Да
+mapa.value.no=Нет
+
+mapa.mode.day=День
+mapa.mode.night=Ночь
+mapa.mode.cave=Пещеры
+mapa.mode.auto=Авто
+
+mapa.entity_mode.player=Игрок
+mapa.entity_mode.all=Все
+mapa.entity_mode.nothing=Ничего
+
+mapa.position.top_left=Слева вверху
+mapa.position.top_right=Справа вверху
+mapa.position.bottom_left=Слева внизу
+mapa.position.bottom_right=Справа внизу
+
+mapa.ui.waypoint.prefix=Метка #
+mapa.ui.waypoint.edit=Редактировать метку
+mapa.ui.waypoint.create=Создать метку
+
+mapa.help.title=Справка и управление
+mapa.help.drag_mouse_pan=Панорамирование карты
+mapa.help.drag_mouse_rotate=Вращение карты
+mapa.help.left_click=Создать метку
+mapa.help.right_click=Временная метка
+mapa.help.mouse_wheel=Зум
+mapa.help.space=Сброс камеры
+mapa.help.p_key=Экспорт слоя карты
+
+mapa.debug.canvas=Холст
+mapa.debug.size=Размер
+mapa.debug.scroll=Прокрутка
+mapa.debug.zoom=Зум
+mapa.debug.cache=Кэш
+mapa.debug.cache_size=Размер кэша
+mapa.debug.queue=Очередь

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "mapa",
+  "version": "${version}",
+  "name": "Mapa",
+  "description": "",
+  "authors": [
+    "Mr_Lapa"
+  ],
+  "contact": {
+    "homepage": "",
+    "sources": ""
+  },
+  "icon": "icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ux.omni.mapa.mapa"
+    ],
+    "client": [
+      "ux.omni.mapa.mapaClient"
+    ],
+    "initOptions": [
+      "ux.omni.mapa.mapaClient"
+    ],
+    "beforeClientStart": [
+      "ux.omni.mapa.mapaClient"
+    ],
+    "afterClientStart": [
+      "ux.omni.mapa.mapaClient"
+    ]
+  },
+  "mixins": [
+    "ux.omni.mapa.mixin.json"
+  ],
+  "depends": {
+    "fabricloader": "${fabricloader}",
+    "minecraft": "*",
+    "java": "${java}"
+  },
+  "suggests": {
+    "modmenu": "${modmenu}"
+  }
+}

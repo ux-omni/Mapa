@@ -1,0 +1,105 @@
+mapa.options.title=Mapa
+mapa.options.category.keybinds=Keybinds
+mapa.options.category.map=Map
+mapa.options.category.minimap=Minimap
+mapa.options.category.general=General
+
+mapa.key.map=Fullscreen Map
+mapa.key.config=Map Config
+mapa.key.waypoints=Waypoints
+mapa.key.add_waypoint=Add Waypoint
+mapa.key.minimap_enlarge=Enlarge Minimap
+
+mapa.option.minimap_frame=Frame
+mapa.frame.vanilla=Vanilla
+mapa.frame.simple=Simple
+mapa.frame.none=None
+mapa.option.waypoint_scale=Waypoint Scale
+mapa.option.player_scale=Player Scale
+mapa.ui.settings.scale.waypoint=Waypoint Scale
+mapa.ui.settings.scale.player=Player Scale
+
+options.mapa.map_grid=Grid
+options.mapa.show_slime_chunks=Slime Chunks
+options.mapa.debug_info=Debug Info
+options.mapa.default_zoom=Default Zoom
+options.mapa.map_render_mode=Render Mode
+options.mapa.map_entity_display=Entity Display
+
+options.mapa.minimap_enabled=Minimap
+options.mapa.minimap_rotate=Rotate Minimap
+options.mapa.minimap_position=Minimap Position
+options.mapa.minimap_render_mode=Minimap Mode
+options.mapa.minimap_entity_display=Minimap Entities
+options.mapa.minimap_zoom=Minimap Zoom
+options.mapa.minimap_scale=Minimap Scale
+
+mapa.ui.cancel=Cancel
+mapa.ui.back=Back
+mapa.ui.close=Close
+mapa.ui.save=Save
+mapa.ui.create=Create
+mapa.ui.options=Options
+mapa.ui.help=Help
+mapa.ui.waypoints=Waypoints
+mapa.ui.grid=Grid
+mapa.ui.slimes=Slimes
+mapa.ui.entities=Entities
+mapa.ui.mode=Mode
+mapa.ui.generation=Chunk Generation
+mapa.ui.name=Name
+
+mapa.ui.generate.title=Terrain Generation (Seed)...
+
+mapa.ui.settings.title=Settings
+mapa.ui.settings.tab.general=General
+mapa.ui.settings.tab.map=Map
+mapa.ui.settings.tab.minimap=Minimap
+mapa.ui.settings.zoom.default=Default Zoom
+mapa.ui.settings.zoom.minimap=Minimap Zoom
+mapa.ui.settings.scale.minimap=Minimap Scale
+
+mapa.option.debug_info=Debug Info
+mapa.option.minimap_enabled=Enable
+mapa.option.minimap_rotate=Rotate with player
+mapa.option.minimap_position=Position
+
+mapa.value.on=On
+mapa.value.off=Off
+mapa.value.yes=Yes
+mapa.value.no=No
+
+mapa.mode.day=Day
+mapa.mode.night=Night
+mapa.mode.cave=Cave
+mapa.mode.auto=Auto
+
+mapa.entity_mode.player=Player
+mapa.entity_mode.all=All
+mapa.entity_mode.nothing=Nothing
+
+mapa.position.top_left=Top Left
+mapa.position.top_right=Top Right
+mapa.position.bottom_left=Bottom Left
+mapa.position.bottom_right=Bottom Right
+
+mapa.ui.waypoint.prefix=Waypoint #
+mapa.ui.waypoint.edit=Edit Waypoint
+mapa.ui.waypoint.create=Create Waypoint
+
+mapa.help.title=Help & Controls
+mapa.help.drag_mouse_pan=Pan Map
+mapa.help.drag_mouse_rotate=Rotate Map
+mapa.help.left_click=Create Waypoint
+mapa.help.right_click=Temporary Waypoint
+mapa.help.mouse_wheel=Zoom In/Out
+mapa.help.space=Reset Camera
+mapa.help.p_key=Export current map layer
+
+mapa.debug.canvas=Canvas
+mapa.debug.size=Size
+mapa.debug.scroll=Scroll
+mapa.debug.zoom=Zoom
+mapa.debug.cache=Cache
+mapa.debug.cache_size=Cache Size
+mapa.debug.queue=Queue

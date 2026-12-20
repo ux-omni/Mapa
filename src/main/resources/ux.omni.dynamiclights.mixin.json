@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "ux.omni.dynamiclights.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "MixinLightingCache",
+    "MixinWorld",
+    "MixinWorldRenderer",
+    "MixinShader",
+    "MixinShaderHelper",
+    "MixinMinecraft",
+    "MixinGLRenderer"
+  ]
+}

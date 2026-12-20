@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "package": "ux.omni.vanillalib.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "EntityAttributesMixin",
+    "PlayerMixin",
+    "CommandManagerMixin",
+    "PlayerLocalMixin",
+    "TextureManagerMixin",
+    "EntityFullbrightMixin",
+    "PlayerAccessor",
+    "PlayerLocalAccessor"
+  ],
+  "client": [
+    "WorldRendererMixin",
+    "PlayerRendererMixin",
+    "GuiChatSuggestionsMixin",
+    "HudMixin",
+    "PlayerNoclipMixin",
+    "PlayerControllerMixin",
+    "PlayerLocalMultiplayerMixin",
+    "WorldRendererFullbrightMixin",
+    "FogManagerFullbrightMixin"
+  ]
+}
