@@ -24,6 +24,7 @@ import ux.omni.mapa.client.ui.screens.waypoint.WaypointListScreen;
 import ux.omni.mapa.client.ui.screens.waypoint.Waypoints;
 import ux.omni.mapa.client.ui.themes.UITheme;
 import ux.omni.mapa.core.MPConstants;
+import ux.omni.mapa.core.MPPaths;
 import ux.omni.mapa.core.chunk.ChunkWrapper;
 import ux.omni.mapa.core.data.MPBiome;
 import ux.omni.mapa.core.data.MPCoord;
@@ -268,6 +269,12 @@ public class MapScreen extends UIScreen {
     @Override
     public void render(int mouseX, int mouseY, float delta, UIScaleInfo scaleInfo) {
         painter.drawRect(0, 0, width, height, UITheme.PANEL_BG);
+
+        MPClient client = MPClient.get();
+        if (client == null || !client.isInWorld() || MPPaths.getWorldDataPath() == null) {
+            super.render(mouseX, mouseY, delta, scaleInfo);
+            return;
+        }
 
 
         viewport.updateMouse(mouseX, mouseY);

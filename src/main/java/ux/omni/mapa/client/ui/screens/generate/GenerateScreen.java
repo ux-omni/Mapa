@@ -219,9 +219,12 @@ public class GenerateScreen extends UIScreen {
     public void render(int mouseX, int mouseY, float delta, UIScaleInfo scaleInfo) {
         NAPainter p = MPClient.get().getPlatform().painter;
         p.drawRect(0, 0, width, height, UITheme.PANEL_BG);
-        viewport.begin(scaleInfo);
-        regionPainter.draw(viewport.getContext(), viewport.computeVisibleRegions(), 0);
-        viewport.end();
+        MPClient client = MPClient.get();
+        if (client != null && client.isInWorld() && MPPaths.getWorldDataPath() != null) {
+            viewport.begin(scaleInfo);
+            regionPainter.draw(viewport.getContext(), viewport.computeVisibleRegions(), 0);
+            viewport.end();
+        }
 
         int curVal = Math.min(current.get(), max);
         float percent = max > 0 ? (float) curVal / (float) max : 0f;
