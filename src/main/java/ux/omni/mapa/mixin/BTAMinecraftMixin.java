@@ -21,6 +21,7 @@ import ux.omni.mapa.client.ui.screens.waypoint.WaypointCreateScreen;
 import ux.omni.mapa.client.ui.screens.waypoint.WaypointListScreen;
 import ux.omni.mapa.client.ui.screens.waypoint.Waypoints;
 import ux.omni.mapa.core.MPCore;
+import ux.omni.mapa.core.ServerIdentity;
 
 import static ux.omni.mapa.client.BTAClient.*;
 
@@ -49,7 +50,11 @@ public class BTAMinecraftMixin {
         MPClient client = MPClient.get();
         if (client == null) return;
 
+        boolean leavingActiveWorld = client.isInWorld() && newWorld == null;
         client.onWorldLeft();
+        if (leavingActiveWorld) {
+            client.clearServerIdentity();
+        }
     }
 
     @Inject(method = "changeWorld(Lnet/minecraft/client/world/WorldClient;Ljava/lang/String;Lnet/minecraft/core/entity/player/Player;)V", at = @At("TAIL"))
@@ -59,16 +64,37 @@ public class BTAMinecraftMixin {
         if (client == null) return;
 
         if (newWorld != null) {
-            if (this.serverName != null && !this.serverName.isEmpty()) {
-                client.setServerName(String.format("%s-%d", this.serverName, this.serverPort));
+            if (newWorld.isClientSide) {
+                restoreMultiplayerIdentity(client);
+            } else {
+                client.clearServerIdentity();
             }
             client.tick();
+        }
+    }
+
+    @Inject(method = "setServer(Ljava/lang/String;I)V", at = @At("TAIL"))
+    private void mapa$onSetServer(String name, int port, CallbackInfo ci) {
+        if (!MPCore.isInitialized()) return;
+        MPClient client = MPClient.get();
+        if (client == null) return;
+
+        String identity = ServerIdentity.format(name, port);
+        if (ServerIdentity.isUsable(identity)) {
+            client.setServerName(identity);
         }
     }
 
     @Inject(method = "runTick", at = @At("TAIL"))
     private void mapa$onTick(CallbackInfo ci) {
         if (!MPCore.isInitialized()) return;
+
+        MPClient client = MPClient.get();
+        Minecraft mc = (Minecraft) (Object) this;
+        if (client != null && mc.currentWorld != null && mc.isMultiplayerWorld()) {
+            restoreMultiplayerIdentity(client);
+        }
+
         MPCore.tick();
 
         if (this.thePlayer == null) return;
@@ -111,6 +137,17 @@ public class BTAMinecraftMixin {
             if (client.getMinimapRenderer() != null) {
                 client.getMinimapRenderer().toggleEnlarge();
             }
+        }
+    }
+
+    @Unique
+    private void restoreMultiplayerIdentity(MPClient client) {
+        String identity = client.getPendingServerName();
+        if (!ServerIdentity.isUsable(identity) && this.serverName != null && !this.serverName.isEmpty()) {
+            identity = ServerIdentity.format(this.serverName, this.serverPort);
+        }
+        if (ServerIdentity.isUsable(identity)) {
+            client.setServerName(identity);
         }
     }
 }

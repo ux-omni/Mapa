@@ -32,6 +32,7 @@ public class MPClient implements MPClientSession {
     private boolean inWorld;
     private String offlineSaveName;
     private String serverName;
+    private String pendingServerName;
     private int dim;
     private final ClientPlatform platform;
 
@@ -61,12 +62,16 @@ public class MPClient implements MPClientSession {
         if (!worldExists) {
             if (inWorld) {
                 onWorldLeft();
+                clearServerIdentity();
             }
             return;
         }
 
         int currentDim = worldInfo.getDimensionId();
         boolean isMultiplayer = worldInfo.isMultiplayer();
+        if (isMultiplayer) {
+            restoreServerIdentity();
+        }
         String currentSaveName = isMultiplayer ? serverName : ClientWorldAccess.get().getOfflineSaveName();
 
         if (inWorld) {
@@ -108,6 +113,28 @@ public class MPClient implements MPClientSession {
     @Override
     public void setServerName(String serverName) {
         this.serverName = serverName;
+        if (serverName != null && !serverName.isEmpty()) {
+            this.pendingServerName = serverName;
+        }
+    }
+
+    public String getPendingServerName() {
+        return pendingServerName;
+    }
+
+    public boolean isInWorld() {
+        return inWorld;
+    }
+
+    public void restoreServerIdentity() {
+        if ((serverName == null || serverName.isEmpty()) && pendingServerName != null && !pendingServerName.isEmpty()) {
+            serverName = pendingServerName;
+        }
+    }
+
+    public void clearServerIdentity() {
+        serverName = null;
+        pendingServerName = null;
     }
 
     public void onWorldJoined(String worldSaveName, int dim, boolean isMultiplayerWorld) {
@@ -117,8 +144,10 @@ public class MPClient implements MPClientSession {
         this.inWorld = true;
         if (!isMultiplayerWorld) {
             this.offlineSaveName = worldSaveName;
+            this.pendingServerName = null;
         } else {
             this.serverName = worldSaveName;
+            this.pendingServerName = worldSaveName;
         }
 
         MPPaths.setWorldPaths(worldSaveName, isMultiplayerWorld);

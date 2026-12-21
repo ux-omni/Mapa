@@ -9,6 +9,7 @@
     "BTAHudMixin",
     "BTAMinecraftMixin",
     "BTAOptionsPagesMixin",
+    "BTAScreenConnectFailedMixin",
     "BTAScreenConnectingMixin",
     "BTAWorldMixin",
     "LanguageMixin"
