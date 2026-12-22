@@ -43,7 +43,6 @@ public abstract class LanguageMixin {
                     Properties props = new Properties();
                     props.load(new InputStreamReader(stream, StandardCharsets.UTF_8));
                     this.entries.putAll(props);
-                    break;
                 }
             } catch (Exception ignored) {
             }

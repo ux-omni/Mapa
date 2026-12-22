@@ -240,7 +240,7 @@ public class MapStageEntities implements MapStage {
         float u2 = 0.25f;
         float v2 = 0.0f;
 
-        float playerRotation = (float)Math.toRadians(e.yaw + 180.0);
+        float playerRotation = (float)Math.toRadians(e.yaw);
 
         drawPlayerMarker(ctx, x, z, s, playerRotation, () ->
                 MPClient.get().getPlatform().painter.drawTexturedQuad(u1, v1, u2, v2)
